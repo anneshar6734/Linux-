@@ -5,8 +5,6 @@ if [[ -z $1 ]]; then
 	exit 1
 
 else
-	result=$(curl -s -o /dev/null -w "%{http_code}\n"  https://"$1") 
-	echo status code: "$result"
-	curl -sI https://"$1" | grep -i server 
-       	exit 0
+	curl -sI https://"$1" | grep -Ei '(server|http)'
+    exit 0
 fi
