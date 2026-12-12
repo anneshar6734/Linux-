@@ -5,6 +5,6 @@ if [[ -z $1 ]]; then
 	exit 1
 
 else
-	curl -sI https://"$1" | grep -Ei '(server|http)'
+	curl -sI https://"$1" | grep -Ei '^(server|http)'
     exit 0
 fi
